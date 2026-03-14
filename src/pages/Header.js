@@ -6,7 +6,7 @@ import AnimationTitles from "../components/functions/AnimationTitles";
 
 // Variantes de animação reutilizáveis
 const slideInLeft = {
-    hidden:  { x: -80, opacity: 0 },
+    hidden: { x: -80, opacity: 0 },
     visible: {
         x: 0,
         opacity: 1,
@@ -15,7 +15,7 @@ const slideInLeft = {
 };
 
 const slideInRight = {
-    hidden:  { x: 80, opacity: 0 },
+    hidden: { x: 80, opacity: 0 },
     visible: {
         x: 0,
         opacity: 1,
@@ -24,7 +24,7 @@ const slideInRight = {
 };
 
 const fadeInUp = {
-    hidden:  { y: 40, opacity: 0 },
+    hidden: { y: 40, opacity: 0 },
     visible: {
         y: 0,
         opacity: 1,
@@ -53,9 +53,8 @@ function Loading() {
                     initial="hidden"
                     animate="visible"
                 >
-                    <AnimationTitles 
-                        title="Future of real estate investing 2025" 
-                        className="display-2 fw-bold mb-4"
+                    <AnimationTitles
+                        title="Future of real estate investing 2025"
                     />
 
                     <motion.p
