@@ -7,14 +7,14 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    transition: background-color 0.35s ease, border-color 0.35s ease !important;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* ─── Links de navegação ─── */
 .nav-link {
     color: var(--color-text) !important;
     letter-spacing: 0.3px;
-    transition: color 0.25s ease !important;
+    transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .nav-link:hover {
@@ -28,7 +28,7 @@
     height: 24px;
     background-color: var(--color-border);
     margin-right: 16px;
-    transition: background-color 0.35s ease !important;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 /* ─── Ícone de coração ─── */
@@ -36,7 +36,7 @@
     color: var(--color-text);
     font-size: 20px;
     position: relative;
-    transition: color 0.25s ease !important;
+    transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .navbar .container div .fa-heart::after {
@@ -50,10 +50,12 @@
     background-color: red;
     border: 3px solid var(--color-bg);
     border-radius: 50%;
-    transition: border-color 0.35s ease !important;
+    transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.fa-heart:hover { cursor: pointer; }
+.fa-heart:hover {
+    cursor: pointer;
+}
 
 /* ─── Botão Connect Wallet ─── */
 .btn-primary {
@@ -61,7 +63,7 @@
     font-weight: 500;
     margin-left: 16px;
     transition: transform 0.2s ease, box-shadow 0.2s ease,
-                background-color 0.25s ease !important;
+        background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .btn-primary:hover {
@@ -83,9 +85,9 @@
     cursor: pointer;
     padding: 0;
     transition:
-        background-color 0.25s ease,
-        border-color     0.25s ease,
-        color            0.25s ease,
+        background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color     0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        color            0.4s cubic-bezier(0.4, 0, 0.2, 1),
         transform        0.2s ease !important;
 }
 
@@ -97,8 +99,30 @@
 }
 
 .theme-toggle svg {
-    display: block;
-    transition: transform 0.4s ease !important;
+    /* Empilhados um sobre o outro no centro do botão */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -9px;   /* metade da altura 18px */
+    margin-left: -9px;  /* metade da largura 18px */
+    transition:
+        opacity     0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform   0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Ambos os ícones ficam no DOM; CSS controla qual aparece.
+   O crossfade é sincronizado com a transição de tema — sem re-render React. */
+body[data-theme="dark"]  .icon-sun  { opacity: 1;  transform: scale(1)   rotate(0deg); }
+body[data-theme="dark"]  .icon-moon { opacity: 0;  transform: scale(0.5) rotate(90deg); }
+body[data-theme="light"] .icon-sun  { opacity: 0;  transform: scale(0.5) rotate(-90deg); }
+body[data-theme="light"] .icon-moon { opacity: 1;  transform: scale(1)   rotate(0deg); }
+
+/* Estado padrão antes do JS aplicar data-theme */
+body:not([data-theme]) .icon-sun  { opacity: 1; }
+body:not([data-theme]) .icon-moon { opacity: 0; }
+
+.theme-toggle {
+    position: relative; /* contexto para position: absolute dos SVGs */
 }
 
 /* ─── Hambúrguer personalizado ─── */
@@ -110,7 +134,7 @@
     padding: 6px 8px;
     border-radius: 8px;
     background-color: transparent !important;
-    transition: background-color 0.25s ease !important;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .navbar-toggler:focus,
@@ -133,7 +157,7 @@
     border-radius: 4px;
     position: relative;
     display: block;
-    transition: background-color 0.35s ease !important;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .navbar-toggler-icon::before,
@@ -145,12 +169,17 @@
     height: 100%;
     background-color: var(--color-text);
     border-radius: 4px;
-    /* Sem transition herdada do * para não piscar */
-    transition: background-color 0.35s ease, transform 0.3s ease !important;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
-.navbar-toggler-icon::before { top: -7px; }
-.navbar-toggler-icon::after  { bottom: -7px; width: 75%; }
+.navbar-toggler-icon::before {
+    top: -7px;
+}
+
+.navbar-toggler-icon::after {
+    bottom: -7px;
+    width: 75%;
+}
 
 /* ─── Responsividade ─── */
 @media (max-width: 992px) {
@@ -164,5 +193,6 @@
         padding: 10px 0;
         border-top: 1px solid var(--color-border);
         margin-top: 8px;
+        transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
 }
